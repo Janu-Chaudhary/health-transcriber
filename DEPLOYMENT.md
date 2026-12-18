@@ -7,7 +7,7 @@
 ## Codebase Overview
 
 ```
-gooqi-medical-transcriber/         ← monorepo root (Turborepo + pnpm)
+health-transcriber/                ← monorepo root (Turborepo + pnpm)
 ├── apps/
 │   ├── web/                       ← Next.js 15 frontend  → Vercel
 │   └── api/                       ← Express 4 REST API   → Render (web service)
@@ -31,7 +31,7 @@ gooqi-medical-transcriber/         ← monorepo root (Turborepo + pnpm)
 
 ## Prerequisites
 
-- [x] GitHub repo pushed: `https://github.com/ISHANT57/Goqii-Transcriber-`
+- [x] GitHub repo pushed: `https://github.com/Janu-Chaudhary/health-transcriber`
 - [x] Supabase project created at `https://supabase.com`
 - [x] Google Gemini API key from `https://aistudio.google.com/apikey`
 - [x] Render account at `https://render.com`
@@ -46,7 +46,7 @@ gooqi-medical-transcriber/         ← monorepo root (Turborepo + pnpm)
 ### 1a. Create services via Blueprint
 
 1. Go to **Render Dashboard → New → Blueprint**
-2. Connect your GitHub repo: `ISHANT57/Goqii-Transcriber-`
+2. Connect your GitHub repo: `Janu-Chaudhary/health-transcriber`
 3. Render auto-reads `render.yaml` and creates:
    - `gooqi-api` (web service, free tier)
 4. Click **Apply** — Render queues the first deploy
@@ -88,7 +88,7 @@ Note your API URL — you'll need it in Step 2.
 ### 2a. Import project
 
 1. Go to **Vercel → Add New → Project**
-2. Import from GitHub: `ISHANT57/Goqii-Transcriber-`
+2. Import from GitHub: `Janu-Chaudhary/health-transcriber`
 3. **Root Directory:** set to **`apps/web`** ← critical for monorepo
 4. Framework preset auto-detects as **Next.js** — leave as is
 5. Build & Install commands are handled by `apps/web/vercel.json` — no changes needed
@@ -233,8 +233,8 @@ Wiring
 
 ```bash
 # 1. Clone and install
-git clone https://github.com/ISHANT57/Goqii-Transcriber-.git
-cd Goqii-Transcriber-
+git clone https://github.com/Janu-Chaudhary/health-transcriber.git
+cd health-transcriber
 pnpm install
 
 # 2. Copy and fill env vars

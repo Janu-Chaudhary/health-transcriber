@@ -461,7 +461,7 @@ sessionsRouter.post(
       throw new HttpError(500, `Failed to update session: ${sErr.message}`);
     }
 
-    // Enqueue transcription. If the queue is unreachable (e.g. Redis down), the
+    // Enqueue transcription. If enqueueing fails, the
     // job never runs and the session would otherwise sit at `audio_uploaded`
     // forever with the UI spinning "Processing…". Mark it `transcription_failed`
     // so the review page shows an error + Retry (which re-enqueues) instead of
@@ -819,7 +819,7 @@ sessionsRouter.post(
       throw new HttpError(500, `Failed to finalise session: ${sErr.message}`);
     }
 
-    // Enqueue visit-summary generation (worker handles the Gemini call).
+    // Enqueue visit-summary generation (runs in-process, see lib/processor.ts).
     try {
       await enqueueSummary(session.id);
     } catch (err) {

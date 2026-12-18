@@ -1,7 +1,6 @@
 /**
  * Google Gemini client + forced-function-call helper (inline API copy).
- * Copied from apps/worker/src/lib/gemini.ts — same logic, runs inside the API
- * process instead of a separate worker so we don't need Redis on free tier.
+ * Runs inside the API process (see lib/processor.ts).
  */
 import { GoogleGenAI } from "@google/genai";
 import type { LLMToolDef } from "@gooqi/shared";

@@ -1,5 +1,5 @@
 {
-  "name": "gooqi-medical-transcriber",
+  "name": "health-transcriber",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@9.15.4",

@@ -1,7 +1,7 @@
 /**
  * ASR evaluation metrics — Word Error Rate (WER), Character Error Rate (CER),
  * and a light diarization error proxy. Pure functions, no I/O, so they are
- * unit-testable and reusable by the bake-off harness (apps/worker/src/bakeoff).
+ * unit-testable.
  *
  * WER = (S + D + I) / N, where S/D/I are substitutions, deletions and
  * insertions from the Levenshtein alignment of reference vs hypothesis tokens,

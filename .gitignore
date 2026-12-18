@@ -53,3 +53,15 @@ twa-manifest.json
 
 # large local test assets (not source) — use Git LFS if these must be shared
 mockaudios/
+
+# build artifacts / captures that must not be committed
+*.apk
+*.aab
+*.idsig
+*.har
+package-lock.json
+
+# serwist (PWA) generated service worker
+apps/web/public/sw.js
+apps/web/public/sw.js.map
+apps/web/public/swe-worker-*.js

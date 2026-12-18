@@ -28,20 +28,6 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "any",
         type: "image/svg+xml",
       },
-    ],
-    screenshots: [
-      {
-        src: "/screenshot-desktop.svg.png",
-        sizes: "1280x720",
-        type: "image/png",
-        form_factor: "wide"
-      } as any,
-      {
-        src: "/screenshot-mobile.svg.png",
-        sizes: "720x1280",
-        type: "image/png",
-        form_factor: "narrow"
-      } as any
     ]
   };
 }

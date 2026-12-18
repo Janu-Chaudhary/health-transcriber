@@ -9,4 +9,3 @@ export { SarvamASRProvider } from "./providers/sarvam.js";
 export { SarvamBatchASRProvider } from "./providers/sarvamBatch.js";
 export { DeepgramASRProvider } from "./providers/deepgram.js";
 export { GoogleChirpASRProvider } from "./providers/googlechirp.js";
-export { GoqiiVertexASRProvider } from "./providers/goqiivertex.js";

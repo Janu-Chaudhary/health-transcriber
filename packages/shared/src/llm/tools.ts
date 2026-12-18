@@ -3,7 +3,7 @@
  * note-generation architecture (PRD §6.3.3). JSON Schemas mirror the Zod
  * schemas in ../schemas/soap.ts, written in Anthropic `tool_use` dialect;
  * callers translate to their provider's schema dialect at call time (e.g.
- * `toGeminiSchema` in apps/worker/src/lib/gemini.ts).
+ * `toGeminiSchema` in apps/api/src/lib/gemini.ts).
  *
  * Typed loosely as `unknown`-friendly objects so this package does not need a
  * hard dependency on any single LLM provider's SDK.

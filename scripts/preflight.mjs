@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Preflight: verify the environment is actually wired up before you run the
- * stack. Checks that required env vars are present AND that Supabase, Redis and
+ * stack. Checks that required env vars are present AND that Supabase and
  * (when needed) Gemini / the selected ASR provider key are reachable — so a
  * misconfiguration surfaces here instead of as a confusing runtime failure.
  *
@@ -12,8 +12,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import net from "node:net";
-import tls from "node:tls";
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -66,7 +64,6 @@ function checkRequiredEnv() {
     "SUPABASE_SERVICE_ROLE_KEY",
     "NEXT_PUBLIC_SUPABASE_URL",
     "NEXT_PUBLIC_SUPABASE_ANON_KEY",
-    "REDIS_URL",
   ];
   for (const key of required) {
     if (process.env[key]) pass(`env ${key}`);
@@ -77,7 +74,7 @@ function checkRequiredEnv() {
   pass("env ASR_PROVIDER", provider);
   // Gemini is required for note generation regardless of ASR provider.
   if (process.env.GEMINI_API_KEY) pass("env GEMINI_API_KEY");
-  else fail("env GEMINI_API_KEY", "missing (worker note generation needs it)");
+  else fail("env GEMINI_API_KEY", "missing (note generation needs it)");
 
   // ASR-provider-specific keys (only the selected provider is enforced).
   const keyFor = {
@@ -139,65 +136,9 @@ async function checkGemini() {
   }
 }
 
-function checkRedis() {
-  const url = process.env.REDIS_URL;
-  if (!url) return Promise.resolve();
-  let parsed;
-  try {
-    parsed = new URL(url);
-  } catch {
-    fail("Redis", "REDIS_URL is not a valid URL");
-    return Promise.resolve();
-  }
-  const useTls = parsed.protocol === "rediss:";
-  const port = Number(parsed.port) || 6379;
-  const host = parsed.hostname;
-  const password = decodeURIComponent(parsed.password || "");
-  const username = decodeURIComponent(parsed.username || "");
-
-  return new Promise((resolve) => {
-    let settled = false;
-    const done = (fn, ...args) => {
-      if (settled) return; // settle once — avoid double destroy (libuv assert)
-      settled = true;
-      try {
-        socket.removeAllListeners();
-        socket.destroy();
-      } catch {}
-      fn(...args);
-      resolve();
-    };
-    const onData = (buf) => {
-      const s = buf.toString();
-      if (s.includes("PONG")) done(pass, "Redis", `PING ok (${host}:${port})`);
-      else if (s.startsWith("-"))
-        done(fail, "Redis", s.split("\r\n")[0].slice(1));
-      else done(pass, "Redis", `connected (${host}:${port})`);
-    };
-    const onConnect = () => {
-      // AUTH first if credentials present, then PING.
-      let cmd = "";
-      if (password) {
-        cmd += username
-          ? `AUTH ${username} ${password}\r\n`
-          : `AUTH ${password}\r\n`;
-      }
-      cmd += "PING\r\n";
-      socket.write(cmd);
-    };
-    const socket = useTls
-      ? tls.connect({ host, port, servername: host }, onConnect)
-      : net.connect({ host, port }, onConnect);
-    socket.setTimeout(8000);
-    socket.on("data", onData);
-    socket.on("timeout", () => done(fail, "Redis", "connection timed out"));
-    socket.on("error", (err) => done(fail, "Redis", err.message));
-  });
-}
-
 /* --------------------------------- run ----------------------------------- */
 checkRequiredEnv();
-await Promise.all([checkSupabase(), checkGemini(), checkRedis()]);
+await Promise.all([checkSupabase(), checkGemini()]);
 
 const icon = { pass: "\x1b[32m✓\x1b[0m", fail: "\x1b[31m✗\x1b[0m", warn: "\x1b[33m!\x1b[0m" };
 console.log("\nGooqi preflight\n───────────────");

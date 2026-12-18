@@ -5,7 +5,6 @@
  *  - API_PORT                    (default 4000)
  *  - WEB_ORIGIN                  CORS allowed origin (default http://localhost:3000)
  *  - SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY  (see lib/supabase.ts)
- *  - REDIS_URL                   (see lib/queue.ts)
  */
 import "./lib/env.js"; // must be first — loads .env before any env reads
 import express from "express";
@@ -24,7 +23,7 @@ const WEB_ORIGIN = process.env.WEB_ORIGIN ?? "http://localhost:3000";
 
 const app = express();
 
-// Behind a single proxy in prod (Railway/Vercel) — trust it so express-rate-limit
+// Behind a single proxy in prod (Render) — trust it so express-rate-limit
 // and req.ip see the real client address rather than the proxy's.
 app.set("trust proxy", 1);
 
