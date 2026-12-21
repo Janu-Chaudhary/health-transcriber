@@ -1,4 +1,4 @@
-# Gooqi Health Transcriber
+# Health Transcriber
 
 Clinical AI scribe that records doctor–patient consultations, transcribes them with
 speaker labels (Indian English / Hindi / Hinglish), and generates a structured SOAP
