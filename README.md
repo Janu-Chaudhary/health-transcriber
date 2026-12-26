@@ -12,7 +12,7 @@ apps/
   api/      Express REST API — sessions, patients, chunked upload, and the in-process
             pipeline (ASR → Gemini SOAP/prescription → visit summary)
 packages/
-  shared/   @gooqi/shared — ASR provider abstraction, Zod schemas, LLM tool defs,
+  shared/   @scribe/shared — ASR provider abstraction, Zod schemas, LLM tool defs,
             DB types, WER metrics
 supabase/   SQL migrations (0001–0014), RLS, storage bucket, ALL_MIGRATIONS.sql
 docs/       DPDP compliance checklist, DPA template
@@ -62,7 +62,7 @@ pnpm preflight   # checks env vars, Supabase schema and the Gemini key
 pnpm dev         # web on :3000, api on :4000 (Turborepo)
 ```
 
-Or individually: `pnpm --filter @gooqi/web dev` / `pnpm --filter @gooqi/api dev`.
+Or individually: `pnpm --filter @scribe/web dev` / `pnpm --filter @scribe/api dev`.
 
 With `ASR_PROVIDER=mock`, recording any audio yields a deterministic doctor–patient
 transcript, so the whole flow (record → transcribe → draft note → sign-off) can be

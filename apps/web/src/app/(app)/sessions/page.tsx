@@ -21,7 +21,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { SessionStatus } from "@gooqi/shared";
+import type { SessionStatus } from "@scribe/shared";
 import { useApi } from "@/lib/api";
 import type { SessionListItem } from "@/lib/api-types";
 import { useConfirm } from "@/components/ui/confirm";

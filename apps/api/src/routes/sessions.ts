@@ -14,7 +14,7 @@ import {
   validateSignoff,
   type Session,
   type SignoffMethod,
-} from "@gooqi/shared";
+} from "@scribe/shared";
 import { supabase, AUDIO_BUCKET } from "../lib/supabase.js";
 import { deleteSessionCascade, eraseSessionAudio } from "../lib/deletion.js";
 import {

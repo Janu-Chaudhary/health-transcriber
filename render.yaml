@@ -1,4 +1,4 @@
-# Render Blueprint — deploys the Gooqi backend on Render's Free Plan.
+# Render Blueprint — deploys the Health Transcriber backend on Render's Free Plan.
 #
 # The frontend (apps/web) is NOT here — it deploys to Vercel.
 #
@@ -15,8 +15,8 @@ services:
     runtime: node
     plan: free
     region: singapore
-    buildCommand: pnpm install --frozen-lockfile && pnpm --filter=@gooqi/api... run build
-    startCommand: pnpm --filter @gooqi/api start
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter=@scribe/api... run build
+    startCommand: pnpm --filter @scribe/api start
     healthCheckPath: /health
     envVars:
       - key: NODE_VERSION
@@ -26,7 +26,7 @@ services:
       - key: SUPABASE_SERVICE_ROLE_KEY
         sync: false # server-only secret
       - key: WEB_ORIGIN
-        sync: false # your Vercel URL, e.g. https://gooqi-scribe.vercel.app
+        sync: false # your Vercel URL, e.g. https://your-app.vercel.app
       - key: ASR_PROVIDER
         value: mock # switch to sarvam/deepgram/assemblyai/etc. once keys are set
       - key: GEMINI_API_KEY

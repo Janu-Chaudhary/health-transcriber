@@ -1,5 +1,5 @@
 /**
- * @gooqi/api — Express API server for the Gooqi clinical transcriber.
+ * @scribe/api — Express API server for Health Transcriber.
  *
  * Env:
  *  - API_PORT                    (default 4000)
@@ -56,7 +56,7 @@ app.get("/health", (_req, res) => {
 });
 
 app.get("/", (_req, res) => {
-  res.json({ message: "Gooqi API is running! Access endpoints at /api/*" });
+  res.json({ message: "Health Transcriber API is running! Access endpoints at /api/*" });
 });
 
 app.use("/api", apiLimiter, sessionsRouter);

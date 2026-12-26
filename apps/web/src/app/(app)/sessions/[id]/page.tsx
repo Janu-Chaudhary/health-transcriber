@@ -4,7 +4,7 @@ import { use, useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, Loader2, RefreshCw } from "lucide-react";
 import { useApi } from "@/lib/api";
 import type { SessionDetail } from "@/lib/api-types";
-import type { SessionStatus } from "@gooqi/shared";
+import type { SessionStatus } from "@scribe/shared";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";

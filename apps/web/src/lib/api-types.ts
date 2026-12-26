@@ -1,7 +1,7 @@
 /**
- * API response shapes assumed for the @gooqi/api server.
+ * API response shapes assumed for the @scribe/api server.
  *
- * These mirror `@gooqi/shared` DB types but flatten/join what the endpoints
+ * These mirror `@scribe/shared` DB types but flatten/join what the endpoints
  * are expected to return. Where the exact shape was not specified, sensible
  * assumptions were made (documented in the app handover notes).
  */
@@ -10,7 +10,7 @@ import type {
   Session,
   SessionStatus,
   Turn,
-} from "@gooqi/shared";
+} from "@scribe/shared";
 
 /** A row in GET /api/patients — patient plus visit aggregates. */
 export interface PatientListItem extends Patient {

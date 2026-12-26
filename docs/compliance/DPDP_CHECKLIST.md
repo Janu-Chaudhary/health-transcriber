@@ -1,7 +1,7 @@
 # DPDP / SPDI Compliance Checklist
 
 Status of the Digital Personal Data Protection Act 2023 (DPDP) and SPDI Rules
-2011 obligations for the Gooqi Health Transcriber. ✅ = implemented in code,
+2011 obligations for the Health Transcriber. ✅ = implemented in code,
 🟡 = partial / needs configuration, ⬜ = process/legal action (not code).
 
 Legend links point at the enforcing code where one exists.

@@ -141,7 +141,7 @@ checkRequiredEnv();
 await Promise.all([checkSupabase(), checkGemini()]);
 
 const icon = { pass: "\x1b[32m✓\x1b[0m", fail: "\x1b[31m✗\x1b[0m", warn: "\x1b[33m!\x1b[0m" };
-console.log("\nGooqi preflight\n───────────────");
+console.log("\nHealth Transcriber preflight\n───────────────");
 for (const r of results) {
   console.log(`${icon[r.status]} ${r.name}${r.detail ? `  — ${r.detail}` : ""}`);
 }

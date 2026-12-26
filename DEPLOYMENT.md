@@ -1,4 +1,4 @@
-# Gooqi Scribe — Deployment Guide
+# Health Transcriber — Deployment Guide
 
 > **Frontend → Vercel (Free Tier)** | **Backend (API + In-Process Tasks) → Render (Free Tier)**
 
@@ -109,7 +109,7 @@ In the Vercel project settings → **Environment Variables**, add:
 
 Click **Deploy**. Vercel builds in ~2–3 minutes.
 
-Note your deployment URL, e.g. `https://gooqi-scribe.vercel.app`
+Note your deployment URL, e.g. `https://your-app.vercel.app`
 
 ---
 
@@ -259,7 +259,7 @@ pnpm dev
 | Auth redirect loop | Update Supabase Site URL and Redirect URLs |
 | `cold start` delays | Render free tier sleeps after 15 min inactivity; upgrade to Starter if needed |
 | Build fails on Vercel | Ensure Root Directory is `apps/web`, not the repo root |
-| `@gooqi/shared` not found | Vercel needs `installCommand` from `vercel.json` to install workspace deps |
+| `@scribe/shared` not found | Vercel needs `installCommand` from `vercel.json` to install workspace deps |
 
 ---
 

@@ -5,7 +5,7 @@
 > Digital Personal Data Protection Act, 2023 (DPDP) and the SPDI Rules, 2011.
 
 This DPA governs the processing of personal data (including patient voice
-recordings and clinical details — "Health Data") in connection with the Gooqi
+recordings and clinical details — "Health Data") in connection with the Health Transcriber
 Health Transcriber service.
 
 ## 1. Parties & roles
@@ -13,11 +13,11 @@ Health Transcriber service.
 | Role | Party | Notes |
 |------|-------|-------|
 | **Data Fiduciary** (Controller) | The Clinic / Doctor | Determines purpose & means; obtains patient consent |
-| **Data Processor** | Gooqi (service operator) | Processes Health Data only on documented instructions |
+| **Data Processor** | Health Transcriber (service operator) | Processes Health Data only on documented instructions |
 | **Sub-processors** | ASR vendor, LLM vendor, hosting/storage | Listed in Annex A; each must sign an equivalent DPA |
 
 Under DPDP, the patient is the **Data Principal**. The Clinic is the Data
-Fiduciary and bears primary consent obligations; Gooqi acts strictly as a
+Fiduciary and bears primary consent obligations; Health Transcriber acts strictly as a
 Processor.
 
 ## 2. Subject matter & duration
@@ -41,9 +41,9 @@ model training on identifiable data, resale) without separate, explicit consent.
   diagnoses, prescriptions, visit summaries. This includes **health data**
   (sensitive personal data under the SPDI Rules).
 
-## 5. Processor obligations (Gooqi)
+## 5. Processor obligations (Health Transcriber)
 
-Gooqi shall:
+Health Transcriber shall:
 
 1. Process Health Data **only on the Clinic's documented instructions**.
 2. Ensure personnel are bound by confidentiality.
@@ -116,4 +116,4 @@ underlying service agreement.
 - Audio minimisation: chunked storage, 30-day purge.
 - Access logging and least-privilege service credentials.
 
-_Signatures:_ __________________________ (Clinic)  __________________________ (Gooqi)  Date: __________
+_Signatures:_ __________________________ (Clinic)  __________________________ (Health Transcriber)  Date: __________

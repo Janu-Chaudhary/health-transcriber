@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AlertCircle, KeyRound, MailCheck, ShieldCheck } from "lucide-react";
-import type { SignoffMethod } from "@gooqi/shared";
+import type { SignoffMethod } from "@scribe/shared";
 import { createClient } from "@/lib/supabase/client";
 import {
   Dialog,

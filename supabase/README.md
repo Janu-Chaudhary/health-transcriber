@@ -1,6 +1,6 @@
 # Supabase — database layer
 
-Postgres schema, RLS policies, and storage for the Gooqi clinical transcription app.
+Postgres schema, RLS policies, and storage for the Health Transcriber clinical transcription app.
 
 - **Project ref:** `giokilhxwatscmjcidwl`
 - **Project URL:** `https://giokilhxwatscmjcidwl.supabase.co`
