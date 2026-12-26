@@ -1,4 +1,4 @@
 {
   "installCommand": "cd ../.. && pnpm install --frozen-lockfile",
-  "buildCommand": "cd ../.. && pnpm run build --filter=@gooqi/api"
+  "buildCommand": "cd ../.. && pnpm run build --filter=@scribe/api"
 }

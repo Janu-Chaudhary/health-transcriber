@@ -1,6 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/cn";
-import type { SessionStatus } from "@gooqi/shared";
+import type { SessionStatus } from "@scribe/shared";
 
 type Tone = "amber" | "green" | "red" | "blue" | "slate" | "teal";
 

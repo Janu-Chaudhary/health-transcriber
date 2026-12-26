@@ -1,4 +1,4 @@
-# Supabase CLI config for the Gooqi medical transcriber.
+# Supabase CLI config for Health Transcriber.
 # Docs: https://supabase.com/docs/guides/cli/config
 
 project_id = "giokilhxwatscmjcidwl"
@@ -64,7 +64,7 @@ port = 465
 user = "resend"
 pass = "env(RESEND_SMTP_PASS)"
 admin_email = "onboarding@resend.dev"
-sender_name = "Gooqi Scribe"
+sender_name = "Health Transcriber"
 
 [auth.rate_limit]
 email_sent = 100

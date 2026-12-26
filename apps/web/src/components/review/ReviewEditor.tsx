@@ -12,7 +12,7 @@ import {
   UserRoundCheck,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { SpeakerLabel, Turn } from "@gooqi/shared";
+import type { SpeakerLabel, Turn } from "@scribe/shared";
 import { useApi } from "@/lib/api";
 import { createClient } from "@/lib/supabase/client";
 import { COMMON_DRUGS, checkDose, checkFrequency } from "@/lib/drugSafety";

@@ -24,7 +24,7 @@ export function LandingNav() {
           <span className="flex size-8 sm:size-9 items-center justify-center rounded-[7px] bg-iris-glow text-mint-vital shadow-[0_0_15px_rgba(64,60,213,0.3)]">
             <Activity className="size-4 sm:size-5 stroke-[2.5]" />
           </span>
-          <span className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.54px] text-cloud-white">Gooqi Scribe</span>
+          <span className="text-[18px] sm:text-[20px] font-semibold tracking-[-0.54px] text-cloud-white">Health Transcriber</span>
         </Link>
 
         <nav className="hidden items-center gap-6 md:flex">

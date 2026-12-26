@@ -7,7 +7,7 @@ import type { SpeakerLabel, TranscribeOptions, TranscriptResult, Turn } from "..
  *
  * Wraps a FastAPI service deployed on a Railway GPU instance running the
  * `large-v3` model with pyannote.audio diarisation. DPA-free because audio
- * never leaves Gooqi-controlled infrastructure.
+ * never leaves our own infrastructure.
  *
  * The remote service is expected to expose:
  *   GET  /health      → 200 when the model is loaded

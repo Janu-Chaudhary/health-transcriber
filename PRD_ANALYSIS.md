@@ -1,4 +1,4 @@
-# Gooqi Health Transcriber — PRD Multi-Agent Analysis
+# Health Transcriber — PRD Multi-Agent Analysis
 **Date:** 2026-06-25  
 **Analysts:** 6 specialist agents (Technical Feasibility, Compliance & Legal, Product & UX, ASR & ML Quality, Business & GTM, Data Model & Architecture) + 1 synthesis agent
 
@@ -79,14 +79,14 @@
 - **DPA with ASR vendor is a hard pre-pilot blocker** (OQ-4) — audio containing patient voices and clinical details is personal data under DPDP. Sending it to a third-party processor without a data processing agreement is a DPDP violation.
 - **7-year notes retention policy** — not grounded in a cited Indian regulation. The Clinical Establishments Act and MCI guidelines mention 3–5 years; 7 years is safe but should be documented with a legal citation.
 - **Doctor "Confirm as Dr. [Name]" sign-off** — a simple button click is not a legally sufficient digital signature under IT Act 2000 Section 5. For NMC-compliant records, a more robust authentication (OTP, re-password, or DSC) is needed before production use.
-- **OQ-10 (who owns the data)** is marked High but has no proposed answer. This must be in the terms of service before the pilot; without it, the clinic has no legal basis to use Gooqi.
+- **OQ-10 (who owns the data)** is marked High but has no proposed answer. This must be in the terms of service before the pilot; without it, the clinic has no legal basis to use Health Transcriber.
 
 ### Recommendations
 1. Add Hindi consent text for v1; log `consent_language` in `consent_log`.
 2. Sign DPA with ASR vendor before processing any real patient audio.
 3. Add a re-authentication step (OTP or password re-entry) to the sign-off flow before production.
 4. Draft and publish a data processing agreement and privacy policy before onboarding any pilot doctor.
-5. Define data ownership in terms of service: recommend "patient owns data, clinic is custodian, Gooqi is processor."
+5. Define data ownership in terms of service: recommend "patient owns data, clinic is custodian, Health Transcriber is processor."
 
 ---
 
@@ -136,7 +136,7 @@
 
 ### Critical Gaps
 - **Monetisation is entirely absent from the PRD** — this is acceptable for a prototype PRD but the pilot doctors need to know if they are paying, and pricing signals product positioning. Recommend: free pilot, then ₹999–1499/month per doctor for solo GPs.
-- **No competitive positioning vs. Augnito** — Augnito is both a bake-off candidate AND a competitor. If Augnito wins the bake-off, Gooqi would be reselling its core technology. This needs a make-vs.-buy decision documented.
+- **No competitive positioning vs. Augnito** — Augnito is both a bake-off candidate AND a competitor. If Augnito wins the bake-off, Health Transcriber would be reselling its core technology. This needs a make-vs.-buy decision documented.
 - **EHR integration is deferred but is a hospital deal-breaker** — for Dr. Arjun (secondary persona, hospital specialist), the value is structured output that goes into the hospital EMR. Without FHIR export, the hospital buyer will not adopt. This non-goal is acceptable for v1 pilot with solo GPs but blocks the hospital segment.
 - **WhatsApp summary delivery** — deferred to v2 but this is the single highest-impact feature for patient adoption in India. Should be v1 for the patient value prop.
 

@@ -9,7 +9,7 @@ import {
   MessagesSquare,
   RefreshCw,
 } from "lucide-react";
-import type { Turn } from "@gooqi/shared";
+import type { Turn } from "@scribe/shared";
 import { useApi } from "@/lib/api";
 import type {
   NoteFields,

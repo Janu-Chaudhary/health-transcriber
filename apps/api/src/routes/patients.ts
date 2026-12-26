@@ -6,7 +6,7 @@
  * reads/writes the existing `patients` table (0002) and joins `sessions`.
  */
 import { Router, type Request } from "express";
-import type { Patient } from "@gooqi/shared";
+import type { Patient } from "@scribe/shared";
 import { supabase } from "../lib/supabase.js";
 import { deleteSessionCascade } from "../lib/deletion.js";
 import { requireAuth } from "../middleware/auth.js";

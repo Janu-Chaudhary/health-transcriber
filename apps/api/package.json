@@ -1,5 +1,5 @@
 {
-  "name": "@gooqi/api",
+  "name": "@scribe/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@google/genai": "^1",
-    "@gooqi/shared": "workspace:*",
+    "@scribe/shared": "workspace:*",
     "@supabase/supabase-js": "^2",
     "cors": "^2",
     "dotenv": "^16.4.7",

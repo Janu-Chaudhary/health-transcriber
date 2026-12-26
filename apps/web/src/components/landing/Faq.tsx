@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 const FAQS: { q: string; a: string }[] = [
   {
-    q: "What is Gooqi Scribe?",
+    q: "What is Health Transcriber?",
     a: "An ambient AI medical scribe. It records the doctor–patient consultation, transcribes it with speaker labels, and generates a structured SOAP note and prescription for you to review and sign off.",
   },
   {

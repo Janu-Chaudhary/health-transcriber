@@ -7,7 +7,7 @@ import {
   CHUNK_TIMESLICE_MS,
   MAX_RECORDING_MS,
   RECORDING_WARNING_MS,
-} from "@gooqi/shared/db";
+} from "@scribe/shared/db";
 import { useApi } from "@/lib/api";
 import type { ChunkUploadResponse } from "@/lib/api-types";
 import {

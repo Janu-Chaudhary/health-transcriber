@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Check, ShieldCheck, User } from "lucide-react";
-import { CONSENT_TEXT_EN, CONSENT_TEXT_HI } from "@gooqi/shared/db";
+import { CONSENT_TEXT_EN, CONSENT_TEXT_HI } from "@scribe/shared/db";
 import { useApi } from "@/lib/api";
 import type { CreateSessionResponse } from "@/lib/api-types";
 import { cn } from "@/lib/cn";

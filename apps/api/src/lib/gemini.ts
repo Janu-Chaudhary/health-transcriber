@@ -3,7 +3,7 @@
  * Runs inside the API process (see lib/processor.ts).
  */
 import { GoogleGenAI } from "@google/genai";
-import type { LLMToolDef } from "@gooqi/shared";
+import type { LLMToolDef } from "@scribe/shared";
 import { NoteFailedError } from "./toolCall.js";
 
 export const NOTE_MODEL = "gemini-2.5-flash";

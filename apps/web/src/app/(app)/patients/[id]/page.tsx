@@ -26,7 +26,7 @@ import {
   Plus,
 } from "lucide-react";
 import { toast } from "sonner";
-import type { Patient } from "@gooqi/shared";
+import type { Patient } from "@scribe/shared";
 import { useApi } from "@/lib/api";
 import type { PatientSessionItem } from "@/lib/api-types";
 import { Button } from "@/components/ui/button";

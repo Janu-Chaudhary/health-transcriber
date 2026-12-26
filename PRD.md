@@ -1,4 +1,4 @@
-# Gooqi Health Transcriber — Product Requirements Document
+# Health Transcriber — Product Requirements Document
 
 **Version:** 0.2 (Blockers Resolved)
 **Date:** 2026-06-25
@@ -55,7 +55,7 @@
 
 ## 1. Executive Summary
 
-Gooqi Health Transcriber is a clinical AI tool that records doctor–patient consultations, transcribes them with speaker labels, and generates structured SOAP notes and prescriptions. The doctor reviews and signs off on the AI-generated output before it becomes part of the record. A plain-language visit summary is delivered to the patient.
+Health Transcriber is a clinical AI tool that records doctor–patient consultations, transcribes them with speaker labels, and generates structured SOAP notes and prescriptions. The doctor reviews and signs off on the AI-generated output before it becomes part of the record. A plain-language visit summary is delivered to the patient.
 
 The primary differentiator is reliable transcription of Indian clinical speech: Indian-accented English, pure Hindi, and Hinglish code-switching within a single utterance. This is the single hardest technical problem and the make-or-break quality gate.
 
@@ -74,7 +74,7 @@ Indian outpatient consultations average 2–5 minutes. The doctor simultaneously
 
 Existing dictation tools assume American or British English. Multilingual Indian speech destroys their word-error rates. There is no production-quality tool that handles Hinglish clinical speech.
 
-Gooqi records the encounter, transcribes it accurately, and produces a structured clinical note that the doctor can confirm in under 60 seconds — turning a 5-minute write-up into a fast review.
+Health Transcriber records the encounter, transcribes it accurately, and produces a structured clinical note that the doctor can confirm in under 60 seconds — turning a 5-minute write-up into a fast review.
 
 ---
 
@@ -1204,7 +1204,7 @@ A compliant DPA must cover all of the following:
 | Purpose limitation | Vendor may process audio solely for the purpose of returning a transcript to the caller. No secondary analytics, product improvement, or any other use is permitted. |
 | No model training on patient audio | Vendor must contractually prohibit use of customer audio or derived transcripts to train, fine-tune, or evaluate any ML model, unless the customer grants explicit opt-in consent per session. |
 | Data residency preference | Processing and temporary storage must occur within India where the vendor supports it. Where India-region infrastructure is unavailable, the vendor must confirm the legal basis for cross-border transfer under DPDP Act Section 16 and applicable rules. |
-| Breach notification SLA | Vendor must notify Gooqi Health within 72 hours of discovering a breach affecting customer data, consistent with DPDP Act obligations. |
+| Breach notification SLA | Vendor must notify Health Transcriber within 72 hours of discovering a breach affecting customer data, consistent with DPDP Act obligations. |
 | Sub-processor disclosure | Vendor must provide and maintain a current list of sub-processors with access to customer audio or transcripts. Material additions to the sub-processor list require advance notice of at least 14 days. |
 | Audit rights | Customer (or a third-party auditor appointed by customer) must have the right to audit vendor compliance with the DPA, or to receive a current SOC 2 Type II or equivalent report in lieu of audit. |
 | Deletion on termination | Vendor must delete all customer audio and derived data within 30 days of contract termination, and provide written confirmation of deletion. |
@@ -1218,9 +1218,9 @@ A compliant DPA must cover all of the following:
 
 #### 8.3.2 Self-Hosted ASR Fallback
 
-If no ASR vendor DPA is signed within **14 calendar days of pilot start**, all transcription must be routed to a self-hosted fallback: `faster-whisper` running the `large-v3` model on a Railway GPU instance provisioned and controlled entirely by Gooqi Health.
+If no ASR vendor DPA is signed within **14 calendar days of pilot start**, all transcription must be routed to a self-hosted fallback: `faster-whisper` running the `large-v3` model on a Railway GPU instance provisioned and controlled entirely by Health Transcriber.
 
-The self-hosted path processes audio entirely within infrastructure owned and operated by Gooqi Health. No patient data leaves Gooqi Health's control, eliminating the third-party processor risk for the duration of the DPA gap.
+The self-hosted path processes audio entirely within infrastructure owned and operated by Health Transcriber. No patient data leaves Health Transcriber's control, eliminating the third-party processor risk for the duration of the DPA gap.
 
 **Implementation:**
 
@@ -1276,7 +1276,7 @@ This table is the single source of truth for ASR vendor DPA status. It must be u
 | Deepgram | Not yet executed | US only (no India region) | Available via enterprise DPA | Cross-border transfer basis under DPDP Act Section 16 must be documented before use. |
 | Google Cloud (Chirp) | Not yet executed — Cloud DPA addendum available self-serve | India region available (asia-south1) | Covered under Google Cloud DPA | Execute Google Cloud Data Processing Addendum at account level before routing any audio. |
 | Augnito | Not yet executed — commercial outreach required | India (native) | Must be confirmed in DPA text | Allow 5+ business day lead time for Augnito legal review. |
-| faster-whisper (self-hosted) | N/A — no third-party processor | Gooqi Health Railway infrastructure | N/A | Fallback only. No DPA required. Activate if primary vendor DPA not signed by pilot day 14. |
+| faster-whisper (self-hosted) | N/A — no third-party processor | Health Transcriber Railway infrastructure | N/A | Fallback only. No DPA required. Activate if primary vendor DPA not signed by pilot day 14. |
 
 ---
 

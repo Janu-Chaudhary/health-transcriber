@@ -23,7 +23,7 @@ import {
   VISIT_SUMMARY_SYSTEM_PROMPT,
   buildRetryPrompt,
   buildTranscriptUserMessage,
-} from "@gooqi/shared";
+} from "@scribe/shared";
 import type { ZodTypeAny } from "zod";
 import { supabase } from "./supabase.js";
 import { callGeminiTool, classifyGeminiError } from "./gemini.js";

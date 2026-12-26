@@ -56,7 +56,7 @@ export function AppHeader({ email }: { email?: string }) {
             <Activity className="size-4 sm:size-5" />
           </span>
           <span className="leading-tight hidden sm:block">
-            <span className="block font-semibold">Gooqi Scribe</span>
+            <span className="block font-semibold">Health Transcriber</span>
             <span className="hidden text-xs text-muted-foreground sm:block">
               AI Medical Documentation
             </span>
